@@ -1,0 +1,21 @@
+@PACKAGE_INIT@
+
+# Provide imported target: lf::trace-impl
+#
+# This plugin only requires POSIX sockets (no external dependencies).
+
+if(NOT TARGET lf::trace-impl)
+  add_library(lf::trace-impl STATIC IMPORTED)
+  set_target_properties(lf::trace-impl PROPERTIES
+    IMPORTED_LOCATION "${PACKAGE_PREFIX_DIR}/lib/liblf-trace-impl.a"
+    INTERFACE_INCLUDE_DIRECTORIES "${PACKAGE_PREFIX_DIR}/include"
+  )
+
+  # System libs
+  find_package(Threads REQUIRED)
+
+  set_property(TARGET lf::trace-impl APPEND PROPERTY
+    INTERFACE_LINK_LIBRARIES
+      Threads::Threads
+  )
+endif()
